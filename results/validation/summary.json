@@ -1,0 +1,10 @@
+{
+  "experiments": [
+    "petos_paradox",
+    "oscillator_synchronization",
+    "configuration_space",
+    "reset_dynamics",
+    "hierarchical_coupling"
+  ],
+  "total_elapsed": 49.34288835525513
+}
