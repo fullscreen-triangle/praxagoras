@@ -1,0 +1,120 @@
+\section{Trajectory Deviation Amplitude}
+\label{sec:trajectory_deviation}
+
+\subsection{Deviation Measure}
+
+We quantify trajectory deviations through the root-mean-square distance from a reference trajectory in configuration space.
+
+\begin{definition}[Trajectory Distance]
+The distance between configurations $\mathbf{c}$ and $\mathbf{c}'$ is:
+\begin{equation}
+d(\mathbf{c}, \mathbf{c}') = \sqrt{\sum_{i=1}^{N} (\sigma_i - \sigma_i')^2}
+\end{equation}
+This defines a Euclidean metric on $\Config$ when states are embedded in $\mathbb{R}$.
+\end{definition}
+
+For a trajectory $\Traj(t)$ and reference trajectory $\Traj_0(t)$, the time-averaged squared deviation is:
+\begin{equation}
+\langle \Delta^2 \rangle_T = \frac{1}{T} \int_0^T d^2(\mathbf{c}(t), \mathbf{c}_0(t)) \, dt
+\end{equation}
+
+\subsection{Decomposition into Modes}
+
+The deviation vector $\boldsymbol{\Delta}(t) = \mathbf{c}(t) - \mathbf{c}_0(t)$ can be decomposed into collective modes. Let $\{\mathbf{e}_\lambda\}_{\lambda=1}^{N}$ be an orthonormal basis of collective modes with associated frequencies $\{\omega_\lambda\}$:
+\begin{equation}
+\boldsymbol{\Delta}(t) = \sum_{\lambda=1}^{N} a_\lambda(t) \mathbf{e}_\lambda
+\end{equation}
+
+The squared deviation is:
+\begin{equation}
+\langle \Delta^2 \rangle = \sum_{\lambda=1}^{N} \langle a_\lambda^2 \rangle
+\end{equation}
+
+\subsection{Equipartition in Mode Space}
+
+For a system in thermal equilibrium at temperature $T$, the equipartition theorem implies:
+\begin{equation}
+\langle a_\lambda^2 \rangle = \frac{k_B T}{m_\lambda \omega_\lambda^2}
+\end{equation}
+where $m_\lambda$ is the effective mass of mode $\lambda$.
+
+For oscillator networks with dispersion relation $\omega_\lambda = \omega_0 |\mathbf{k}_\lambda|^z$, where $z$ is the dynamical exponent and $\mathbf{k}_\lambda$ is the wavevector, the total deviation is:
+\begin{equation}
+\langle \Delta^2 \rangle = \frac{k_B T}{m \omega_0^2} \sum_{\lambda=1}^{N} \frac{1}{|\mathbf{k}_\lambda|^{2z}}
+\end{equation}
+
+\subsection{Scaling with System Size}
+
+The sum over modes depends on the density of states $g(\omega) = dN/d\omega$. For a $d$-dimensional system of linear size $L$ with $N = (L/a)^d$ oscillators (where $a$ is the lattice spacing), the wavevectors are quantised: $k_\lambda = 2\pi n_\lambda / L$ with $n_\lambda \in \mathbb{Z}^d$.
+
+\begin{theorem}[Deviation Scaling]
+\label{thm:deviation_scaling}
+For a $d$-dimensional oscillator network with dispersion exponent $z$:
+\begin{equation}
+\langle \Delta^2 \rangle \sim \begin{cases}
+L^{2z-d} & \text{if } 2z > d \\
+\ln L & \text{if } 2z = d \\
+\text{const.} & \text{if } 2z < d
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Converting the sum to an integral:
+\begin{equation}
+\sum_{\lambda} \frac{1}{|\mathbf{k}_\lambda|^{2z}} \approx \left(\frac{L}{2\pi}\right)^d \int_{k_{\min}}^{k_{\max}} \frac{k^{d-1}}{k^{2z}} dk = \left(\frac{L}{2\pi}\right)^d \int_{k_{\min}}^{k_{\max}} k^{d-1-2z} dk
+\end{equation}
+where $k_{\min} = 2\pi/L$ and $k_{\max} = \pi/a$.
+
+For $d - 2z \neq 0$:
+\begin{equation}
+\int k^{d-1-2z} dk = \frac{k^{d-2z}}{d-2z}
+\end{equation}
+
+If $2z > d$: the integral is dominated by $k_{\min}$, yielding:
+\begin{equation}
+\langle \Delta^2 \rangle \sim L^d \cdot k_{\min}^{d-2z} = L^d \cdot L^{2z-d} = L^{2z-d}
+\end{equation}
+
+If $2z < d$: the integral is dominated by $k_{\max}$, yielding $\langle \Delta^2 \rangle \sim \text{const.}$
+
+If $2z = d$: the integral is logarithmic, yielding $\langle \Delta^2 \rangle \sim \ln L$. $\square$
+\end{proof}
+
+\subsection{Application to Three-Dimensional Systems}
+
+For $d = 3$ and acoustic modes with $z = 1$, we have $2z = 2 < d = 3$, so the deviation amplitude remains bounded as $L \to \infty$. This is the physical case: long-wavelength fluctuations do not dominate the deviation.
+
+For overdamped diffusive modes with $z = 2$, we have $2z = 4 > d = 3$, yielding $\langle \Delta^2 \rangle \sim L$. This indicates that diffusive fluctuations grow with system size.
+
+However, the reset dynamics of Section~\ref{sec:division_cycles} suppress long-wavelength diffusive modes. The effective cutoff wavevector is set by the diffusion length over one reset period:
+\begin{equation}
+k_{\text{cutoff}} = \sqrt{\frac{1}{D\tau}}
+\end{equation}
+
+For $k < k_{\text{cutoff}}$, diffusive modes equilibrate within the reset period and do not contribute to persistent deviations. This yields:
+\begin{equation}
+\langle \Delta^2 \rangle \sim L^d \cdot \int_{k_{\text{cutoff}}}^{k_{\max}} k^{d-1-2z} dk \sim \text{const.}
+\end{equation}
+independent of $L$ for $2z > d$, provided $k_{\text{cutoff}} \gg k_{\min} = 2\pi/L$.
+
+\subsection{Deviation Distribution}
+
+For Gaussian fluctuations, the deviation amplitude follows a chi distribution with $N$ degrees of freedom. The probability density of $\Delta = |\boldsymbol{\Delta}|$ is:
+\begin{equation}
+p(\Delta) = \frac{\Delta^{N-1}}{\Gamma(N/2) (2\sigma^2)^{N/2}} e^{-\Delta^2/(2\sigma^2)}
+\end{equation}
+where $\sigma^2 = \langle \Delta^2 \rangle / N$ is the per-oscillator variance.
+
+For large $N$, this concentrates sharply around the mean:
+\begin{equation}
+\langle \Delta \rangle = \sqrt{\langle \Delta^2 \rangle} \cdot \sqrt{\frac{N}{N+1}} \approx \sqrt{N} \sigma
+\end{equation}
+with standard deviation $\sim \sigma / \sqrt{2}$.
+
+The probability of large deviations is exponentially suppressed:
+\begin{equation}
+\Pr[\Delta > \Delta_0] \sim \exp\left(-\frac{\Delta_0^2}{2\sigma^2}\right)
+\end{equation}
+This Gaussian tail underpins the exponential rarity of pathological configurations requiring $\Delta > \Delta_{\text{path}}$ for some threshold $\Delta_{\text{path}}$.
+

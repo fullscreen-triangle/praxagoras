@@ -1,0 +1,18 @@
+[package]
+name = "praxagoras-oscillators"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Coupled oscillator network dynamics for praxagoras"
+
+[dependencies]
+praxagoras-core = { path = "../praxagoras-core" }
+ndarray = { workspace = true }
+num-complex = { workspace = true }
+rayon = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+

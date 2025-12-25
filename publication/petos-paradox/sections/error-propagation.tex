@@ -1,0 +1,160 @@
+\section{Error Propagation and System Size Scaling}
+\label{sec:error_propagation}
+
+\subsection{Error Definition}
+
+An error is defined as a local deviation that, if propagated, would lead the system toward a pathological configuration.
+
+\begin{definition}[Local Error]
+A local error at oscillator $i$ is a deviation $\delta_i = \sigma_i - \sigma_i^{(0)}$ from the reference state $\sigma_i^{(0)}$ such that $\delta_i \in \mathcal{E}$, where $\mathcal{E} \subset \mathbb{R}$ is the error set.
+\end{definition}
+
+\begin{definition}[Error Propagation]
+An error propagates if it persists through a reset event:
+\begin{equation}
+\Pr[\text{propagation}] = \Pr[\delta_i^{(n+1)} \in \mathcal{E} \,|\, \delta_i^{(n)} \in \mathcal{E}]
+\end{equation}
+\end{definition}
+
+\subsection{Propagation Probability}
+
+From the reset dynamics of Section~\ref{sec:division_cycles}:
+\begin{equation}
+\delta_i^{(n+1)} = \alpha \delta_i^{(n)} + \xi_i^{(n)}
+\end{equation}
+
+If $\delta_i^{(n)} = \delta_0$ (a fixed error), then $\delta_i^{(n+1)}$ is Gaussian with mean $\alpha \delta_0$ and variance $\Sigma^2$:
+\begin{equation}
+\delta_i^{(n+1)} \sim \mathcal{N}(\alpha \delta_0, \Sigma^2)
+\end{equation}
+
+The propagation probability depends on the error set $\mathcal{E}$. For a threshold error set $\mathcal{E} = \{\delta : |\delta| > \delta_{\text{th}}\}$:
+\begin{equation}
+\Pr[\text{propagation}] = 1 - \Phi\left(\frac{\delta_{\text{th}} - \alpha \delta_0}{\Sigma}\right) + \Phi\left(\frac{-\delta_{\text{th}} - \alpha \delta_0}{\Sigma}\right)
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function.
+
+\begin{lemma}[Propagation Decay]
+\label{lemma:propagation_decay}
+For $\alpha < 1$ and $\delta_0 = \delta_{\text{th}}$ (minimal error):
+\begin{equation}
+\Pr[\text{propagation}] = 1 - \Phi\left(\frac{(1-\alpha)\delta_{\text{th}}}{\Sigma}\right) + \Phi\left(\frac{-(1+\alpha)\delta_{\text{th}}}{\Sigma}\right)
+\end{equation}
+For $(1-\alpha)\delta_{\text{th}} / \Sigma \gg 1$, this decays as:
+\begin{equation}
+\Pr[\text{propagation}] \sim \exp\left(-\frac{(1-\alpha)^2 \delta_{\text{th}}^2}{2\Sigma^2}\right)
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct substitution into the Gaussian tail formula: $1 - \Phi(x) \sim (2\pi)^{-1/2} x^{-1} e^{-x^2/2}$ for $x \gg 1$. The second term is exponentially smaller and negligible. $\square$
+\end{proof}
+
+\subsection{Multi-Generation Error Dynamics}
+
+After $n$ generations, an initial error $\delta_0$ has been transformed to:
+\begin{equation}
+\delta^{(n)} = \alpha^n \delta_0 + \sum_{k=0}^{n-1} \alpha^k \xi^{(n-1-k)}
+\end{equation}
+
+The mean decays geometrically: $\langle \delta^{(n)} \rangle = \alpha^n \delta_0$.
+
+The variance approaches the stationary value:
+\begin{equation}
+\text{Var}[\delta^{(n)}] = \Sigma^2 \sum_{k=0}^{n-1} \alpha^{2k} = \Sigma^2 \frac{1 - \alpha^{2n}}{1 - \alpha^2} \xrightarrow{n \to \infty} \frac{\Sigma^2}{1 - \alpha^2}
+\end{equation}
+
+\begin{theorem}[Error Regression]
+\label{thm:error_regression}
+For $\alpha < 1$, an initial error of magnitude $\delta_0$ regresses to the stationary distribution within a timescale:
+\begin{equation}
+n^* = \frac{\ln(\delta_0 / \langle |\delta| \rangle_\infty)}{\ln(1/\alpha)} = \frac{\ln(\delta_0 / \langle |\delta| \rangle_\infty) \cdot \tau_c}{\tau}
+\end{equation}
+generations, where $\langle |\delta| \rangle_\infty = \Sigma / \sqrt{1-\alpha^2}$ is the stationary mean deviation.
+\end{theorem}
+
+\begin{proof}
+The mean deviation satisfies $\langle \delta^{(n)} \rangle = \alpha^n \delta_0$. Setting $\alpha^{n^*} \delta_0 = \langle |\delta| \rangle_\infty$ and solving:
+\begin{equation}
+n^* \ln \alpha = \ln(\langle |\delta| \rangle_\infty / \delta_0)
+\end{equation}
+Using $\alpha = e^{-\tau/\tau_c}$:
+\begin{equation}
+n^* = \frac{\ln(\delta_0 / \langle |\delta| \rangle_\infty)}{\tau / \tau_c}
+\end{equation}
+as stated. $\square$
+\end{proof}
+
+\subsection{Global Error Rate}
+
+The global error rate $\Gamma_{\text{error}}$ is the rate at which pathological configurations are generated system-wide.
+
+\begin{definition}[Global Error Rate]
+\begin{equation}
+\Gamma_{\text{error}} = N \cdot p_{\text{local}} \cdot P_{\text{propagation}} \cdot P_{\text{coordination}}
+\end{equation}
+where:
+\begin{itemize}
+\item $N$ = number of oscillators
+\item $p_{\text{local}}$ = probability of local error generation per oscillator per reset cycle
+\item $P_{\text{propagation}}$ = probability that a local error propagates through the reset
+\item $P_{\text{coordination}}$ = probability that propagated errors coordinate into a pathological configuration
+\end{itemize}
+\end{definition}
+
+\subsection{Main Theorem}
+
+\begin{theorem}[Error Rate Scaling]
+\label{thm:main}
+For a system of $N$ oscillators with $\Omega$ states each, correlation length $\xi$, and reset period $\tau$, the global error rate satisfies:
+\begin{equation}
+\Gamma_{\text{error}} = \frac{N \cdot p_{\text{local}}}{\Omega^{N_\xi}} \cdot f\left(\frac{\tau}{\tau_c}\right)
+\end{equation}
+where $N_\xi = N \cdot V_\xi / V$ is the number of oscillators per correlation volume, and $f(x)$ is a monotonically decreasing function with:
+\begin{equation}
+f(x) = \begin{cases}
+\mathcal{O}(1) & x \ll 1 \\
+\mathcal{O}(e^{-x}) & x \gg 1
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:multiplicative}, the coordination probability for a pathological configuration requiring coherence across $k$ correlation volumes is:
+\begin{equation}
+P_{\text{coordination}} \leq \prod_{\alpha=1}^{k} P_{\Attr_\alpha} \leq \left(\frac{|\Attr_{\text{local}}|}{\Omega^{N_\xi}}\right)^k
+\end{equation}
+
+For a minimal pathological configuration with $k = 1$ (localised to a single correlation volume):
+\begin{equation}
+P_{\text{coordination}} \sim \frac{1}{\Omega^{N_\xi}}
+\end{equation}
+
+The propagation probability from Lemma~\ref{lemma:propagation_decay} is:
+\begin{equation}
+P_{\text{propagation}} \sim \exp\left(-\frac{(1-\alpha)^2 \delta_{\text{th}}^2}{2\Sigma^2}\right) = \exp\left(-g(\tau/\tau_c)\right)
+\end{equation}
+where $g(x) = (1 - e^{-x})^2 \delta_{\text{th}}^2 / (2\Sigma^2)$ is a monotonically increasing function of $x$.
+
+Defining $f(x) = e^{-g(x)}$, which is monotonically decreasing, we obtain:
+\begin{equation}
+\Gamma_{\text{error}} = N \cdot p_{\text{local}} \cdot \frac{1}{\Omega^{N_\xi}} \cdot f(\tau/\tau_c)
+\end{equation}
+as claimed. $\square$
+\end{proof}
+
+\subsection{Invariance Condition}
+
+The error rate is invariant across systems of different sizes if the product $N / \Omega^{N_\xi}$ remains constant. Since $N_\xi \propto N$, we have:
+\begin{equation}
+\frac{N}{\Omega^{N_\xi}} = \frac{N}{\Omega^{cN}} = N \cdot e^{-cN \ln \Omega}
+\end{equation}
+for some constant $c > 0$.
+
+This function is maximised at $N^* = 1/(c \ln \Omega)$ and decays exponentially for $N > N^*$. For $N \gg N^*$, the error rate is exponentially suppressed:
+\begin{equation}
+\Gamma_{\text{error}} \sim N \cdot e^{-cN \ln \Omega} \cdot p_{\text{local}} \cdot f(\tau/\tau_c)
+\end{equation}
+
+The exponential suppression compensates for linear growth in $N$, yielding approximate invariance over a wide range of system sizes. This is the mathematical origin of the cell count--pathology rate invariance.
+

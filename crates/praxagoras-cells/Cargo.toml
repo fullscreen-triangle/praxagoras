@@ -1,0 +1,18 @@
+[package]
+name = "praxagoras-cells"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Membrane-less cell models using S-entropy sliding windows"
+
+[dependencies]
+praxagoras-core = { path = "../praxagoras-core" }
+praxagoras-oscillators = { path = "../praxagoras-oscillators" }
+praxagoras-categorical = { path = "../praxagoras-categorical" }
+ndarray = { workspace = true }
+rayon = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+

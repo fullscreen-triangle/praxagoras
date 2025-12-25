@@ -1,0 +1,107 @@
+\section{Configuration Space Formalism}
+\label{sec:configuration_space}
+
+\subsection{State Space Definition}
+
+Consider a system of $N$ coupled oscillators indexed by $i \in \{1, 2, \ldots, N\}$. Each oscillator $i$ occupies an instantaneous state $\sigma_i$ drawn from a finite state space $\Sigma_i$ with $|\Sigma_i| = \Omega_i$ elements. For notational simplicity, we assume homogeneous oscillators with $\Omega_i = \Omega$ for all $i$, though the results generalise to heterogeneous systems.
+
+\begin{definition}[Configuration Space]
+The configuration space $\Config$ is the Cartesian product of individual state spaces:
+\begin{equation}
+\Config = \prod_{i=1}^{N} \Sigma_i = \Sigma^N
+\end{equation}
+with cardinality $|\Config| = \Omega^N$.
+\end{definition}
+
+An instantaneous configuration (or snapshot) is an element $\mathbf{c} = (\sigma_1, \sigma_2, \ldots, \sigma_N) \in \Config$. The configuration space $\Config$ is the arena in which the coupled oscillator system evolves.
+
+\begin{definition}[Trajectory]
+A trajectory $\Traj$ is a continuous map from the time interval $[0, T]$ to the configuration space:
+\begin{equation}
+\Traj: [0, T] \to \Config, \quad t \mapsto \mathbf{c}(t) = (\sigma_1(t), \sigma_2(t), \ldots, \sigma_N(t))
+\end{equation}
+\end{definition}
+
+For discrete-time dynamics with time step $\Delta t$, the trajectory becomes a sequence $\{\mathbf{c}_0, \mathbf{c}_1, \ldots, \mathbf{c}_M\}$ with $M = T/\Delta t$.
+
+\subsection{Probability Measures on Configuration Space}
+
+Let $\mu$ denote a probability measure on $\Config$. For an ergodic system in equilibrium, $\mu$ is the stationary distribution of the dynamics. For non-equilibrium systems, $\mu(t)$ may be time-dependent.
+
+\begin{definition}[Uniform Measure]
+The uniform measure $\mu_0$ assigns equal probability to all configurations:
+\begin{equation}
+\mu_0(\mathbf{c}) = \frac{1}{|\Config|} = \frac{1}{\Omega^N} \quad \forall \mathbf{c} \in \Config
+\end{equation}
+\end{definition}
+
+The uniform measure serves as a reference measure. Deviations from uniformity encode correlations between oscillators and are quantified by the entropy deficit:
+\begin{equation}
+\Delta S = S_{\max} - S[\mu] = N \ln \Omega - \left( -\sum_{\mathbf{c} \in \Config} \mu(\mathbf{c}) \ln \mu(\mathbf{c}) \right)
+\end{equation}
+
+\subsection{Pathological Subsets}
+
+\begin{definition}[Pathological Subset]
+A pathological subset $\Attr \subset \Config$ is a distinguished collection of configurations characterised by specific structural properties. The subset is defined by a membership criterion $\chi_{\Attr}: \Config \to \{0, 1\}$:
+\begin{equation}
+\Attr = \{\mathbf{c} \in \Config : \chi_{\Attr}(\mathbf{c}) = 1\}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Convergence Probability]
+The probability that a trajectory $\Traj$ converges to the pathological subset $\Attr$ is:
+\begin{equation}
+P_{\Attr} = \Pr\left[\exists\, t \in [0, T] : \mathbf{c}(t) \in \Attr\right]
+\end{equation}
+\end{definition}
+
+For rare subsets with $|\Attr| \ll |\Config|$, the convergence probability is approximately:
+\begin{equation}
+P_{\Attr} \approx \frac{|\Attr|}{|\Config|} \cdot \nu T = \frac{|\Attr|}{\Omega^N} \cdot \nu T
+\label{eq:convergence_probability}
+\end{equation}
+where $\nu$ is the attempt frequency---the rate at which the trajectory samples new configurations.
+
+\subsection{Scaling with System Size}
+
+The critical observation is the exponential growth of $|\Config|$ with $N$. For fixed pathological subset structure (i.e., $|\Attr|$ growing at most polynomially in $N$), the convergence probability \eqref{eq:convergence_probability} decreases exponentially with system size:
+\begin{equation}
+P_{\Attr} \propto \frac{\text{poly}(N)}{\Omega^N} \xrightarrow{N \to \infty} 0
+\end{equation}
+
+\begin{proposition}[Configuration Space Dilution]
+\label{prop:dilution}
+Let $|\Attr| = c \cdot N^k$ for constants $c > 0$ and $k \geq 0$. Then the convergence probability satisfies:
+\begin{equation}
+P_{\Attr} = \frac{c \cdot N^k}{\Omega^N} \cdot \nu T = c \cdot N^k \cdot e^{-N \ln \Omega} \cdot \nu T
+\end{equation}
+For $\Omega > 1$, this vanishes faster than any polynomial in $N$.
+\end{proposition}
+
+\begin{proof}
+The ratio $N^k / \Omega^N = N^k \cdot e^{-N \ln \Omega}$. Taking the logarithm:
+\begin{equation}
+\ln\left(\frac{N^k}{\Omega^N}\right) = k \ln N - N \ln \Omega
+\end{equation}
+For any fixed $k$ and $\Omega > 1$, the term $-N \ln \Omega$ dominates as $N \to \infty$, yielding:
+\begin{equation}
+\lim_{N \to \infty} \frac{N^k}{\Omega^N} = 0
+\end{equation}
+The convergence is faster than any polynomial, as required. $\square$
+\end{proof}
+
+\subsection{Effective Dimensionality}
+
+The configuration space $\Config$ has formal dimension $N$ (one coordinate per oscillator). However, correlations between oscillators may reduce the effective dimensionality.
+
+\begin{definition}[Effective Dimension]
+The effective dimension $d_{\text{eff}}$ is defined through the scaling of the participation ratio:
+\begin{equation}
+d_{\text{eff}} = \frac{\left(\sum_{\mathbf{c}} \mu(\mathbf{c})\right)^2}{\sum_{\mathbf{c}} \mu(\mathbf{c})^2} = \frac{1}{\sum_{\mathbf{c}} \mu(\mathbf{c})^2}
+\end{equation}
+For the uniform measure, $d_{\text{eff}} = |\Config| = \Omega^N$.
+\end{definition}
+
+Correlations reduce $d_{\text{eff}}$ below $\Omega^N$ but, as shown in Section~\ref{sec:spatial_decorrelation}, spatial decorrelation ensures that $d_{\text{eff}}$ remains exponentially large in $N$ for weakly coupled systems.
+

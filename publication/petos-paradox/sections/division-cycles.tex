@@ -1,0 +1,115 @@
+\section{Reset Dynamics and Division Cycles}
+\label{sec:division_cycles}
+
+\subsection{Hierarchical Reset Process}
+
+Many physical systems exhibit periodic reset dynamics, where subsystem configurations are partially restored toward reference states. We model this through a discrete-time reset process with period $\tau$.
+
+\begin{definition}[Reset Operator]
+The reset operator $\mathcal{R}_\tau: \Config \to \Config$ maps a configuration $\mathbf{c}$ to a new configuration $\mathbf{c}'$ according to:
+\begin{equation}
+\mathbf{c}' = \mathcal{R}_\tau(\mathbf{c}) = (1 - \alpha) \mathbf{c}_0 + \alpha \mathbf{c} + \boldsymbol{\eta}
+\end{equation}
+where $\mathbf{c}_0$ is a reference configuration, $\alpha \in [0, 1]$ is the inheritance parameter, and $\boldsymbol{\eta}$ is a stochastic noise term with $\langle \boldsymbol{\eta} \rangle = 0$ and $\langle \eta_i \eta_j \rangle = \sigma^2 \delta_{ij}$.
+\end{definition}
+
+The parameter $\alpha$ controls the degree of configuration inheritance: $\alpha = 0$ corresponds to complete reset to the reference state, while $\alpha = 1$ corresponds to complete inheritance with added noise.
+
+\subsection{Deviation Dynamics}
+
+Define the deviation from the reference configuration:
+\begin{equation}
+\boldsymbol{\Delta}(t) = \mathbf{c}(t) - \mathbf{c}_0
+\end{equation}
+
+Between reset events, the deviation evolves according to the intrinsic dynamics of the coupled oscillator system. Let $D$ denote the diffusion coefficient in configuration space:
+\begin{equation}
+\langle \Delta_i(t) \Delta_j(t) \rangle = 2D t \delta_{ij} + \mathcal{O}(t^2)
+\end{equation}
+for short times.
+
+At each reset event (occurring at times $t = n\tau$ for $n \in \mathbb{Z}^+$), the deviation is transformed according to:
+\begin{equation}
+\boldsymbol{\Delta}^{(n+1)} = \alpha \boldsymbol{\Delta}^{(n)} + \boldsymbol{\xi}^{(n)}
+\end{equation}
+where $\boldsymbol{\xi}^{(n)}$ incorporates both the diffusive accumulation during the interval $[(n-1)\tau, n\tau]$ and the reset noise:
+\begin{equation}
+\langle \xi_i^{(n)} \xi_j^{(m)} \rangle = (2D\tau + \sigma^2) \delta_{nm} \delta_{ij} \equiv \Sigma^2 \delta_{nm} \delta_{ij}
+\end{equation}
+
+\subsection{Stationary Deviation Distribution}
+
+\begin{theorem}[Stationary Deviation Variance]
+\label{thm:stationary_variance}
+The stationary variance of the deviation is:
+\begin{equation}
+\langle \Delta^2 \rangle_{\infty} = \frac{\Sigma^2}{1 - \alpha^2}
+\end{equation}
+provided $\alpha < 1$.
+\end{theorem}
+
+\begin{proof}
+The variance after $n$ reset cycles satisfies the recurrence:
+\begin{equation}
+\langle (\Delta^{(n+1)})^2 \rangle = \alpha^2 \langle (\Delta^{(n)})^2 \rangle + \Sigma^2
+\end{equation}
+In the stationary state, $\langle (\Delta^{(n+1)})^2 \rangle = \langle (\Delta^{(n)})^2 \rangle = \langle \Delta^2 \rangle_\infty$, yielding:
+\begin{equation}
+\langle \Delta^2 \rangle_\infty = \alpha^2 \langle \Delta^2 \rangle_\infty + \Sigma^2
+\end{equation}
+Solving: $\langle \Delta^2 \rangle_\infty = \Sigma^2 / (1 - \alpha^2)$. $\square$
+\end{proof}
+
+For $\alpha \to 1$, the stationary variance diverges, indicating unbounded deviation accumulation. For $\alpha \to 0$, the variance approaches $\Sigma^2$, the single-cycle contribution.
+
+\subsection{Inheritance Parameter and Reset Period}
+
+The inheritance parameter $\alpha$ depends on the reset period $\tau$ through the coupling dynamics. During the interval $[0, \tau]$, oscillators explore configuration space, with exploration range proportional to $\sqrt{D\tau}$.
+
+\begin{proposition}[Effective Inheritance]
+\label{prop:inheritance}
+For diffusive dynamics with coefficient $D$ and correlation time $\tau_c$, the effective inheritance parameter is:
+\begin{equation}
+\alpha(\tau) = e^{-\tau/\tau_c}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The inheritance parameter measures the autocorrelation of configurations at times separated by $\tau$:
+\begin{equation}
+\alpha(\tau) = \frac{\langle \mathbf{c}(t) \cdot \mathbf{c}(t+\tau) \rangle - \langle \mathbf{c} \rangle^2}{\langle \mathbf{c}^2 \rangle - \langle \mathbf{c} \rangle^2}
+\end{equation}
+For an Ornstein-Uhlenbeck process with correlation time $\tau_c$, the autocorrelation decays exponentially: $\alpha(\tau) = e^{-\tau/\tau_c}$. This is the generic form for overdamped dynamics in a confining potential \citep{gardiner2009stochastic}. $\square$
+\end{proof}
+
+\subsection{Critical Timescale}
+
+Combining Theorem~\ref{thm:stationary_variance} and Proposition~\ref{prop:inheritance}:
+
+\begin{equation}
+\langle \Delta^2 \rangle_\infty = \frac{2D\tau + \sigma^2}{1 - e^{-2\tau/\tau_c}}
+\end{equation}
+
+Two regimes emerge:
+
+\textbf{Short reset period} ($\tau \ll \tau_c$): The inheritance parameter $\alpha \approx 1 - \tau/\tau_c$, and:
+\begin{equation}
+\langle \Delta^2 \rangle_\infty \approx \frac{2D\tau + \sigma^2}{2\tau/\tau_c} = \frac{(2D\tau + \sigma^2)\tau_c}{2\tau} \approx D\tau_c + \frac{\sigma^2 \tau_c}{2\tau}
+\end{equation}
+The variance grows as $\tau_c/\tau$ for small $\tau$, indicating error accumulation.
+
+\textbf{Long reset period} ($\tau \gg \tau_c$): The inheritance parameter $\alpha \approx e^{-\tau/\tau_c} \ll 1$, and:
+\begin{equation}
+\langle \Delta^2 \rangle_\infty \approx 2D\tau + \sigma^2
+\end{equation}
+The variance is bounded by the single-cycle contribution, indicating error dilution.
+
+\begin{definition}[Critical Reset Period]
+The critical reset period $\tau^*$ is defined by $\alpha(\tau^*) = 1/\sqrt{2}$, equivalently:
+\begin{equation}
+\tau^* = \frac{\tau_c}{2} \ln 2 \approx 0.347 \tau_c
+\end{equation}
+\end{definition}
+
+For $\tau < \tau^*$, deviations accumulate across reset cycles; for $\tau > \tau^*$, deviations regress toward the population mean.
+

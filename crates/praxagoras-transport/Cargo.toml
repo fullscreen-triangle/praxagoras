@@ -1,0 +1,17 @@
+[package]
+name = "praxagoras-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Transport dynamics and partition extinction for praxagoras"
+
+[dependencies]
+praxagoras-core = { path = "../praxagoras-core" }
+praxagoras-oscillators = { path = "../praxagoras-oscillators" }
+ndarray = { workspace = true }
+num-complex = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
