@@ -1,0 +1,72 @@
+{
+  "name": "charge_conservation",
+  "description": "Charge density is conserved despite sequence composition variation",
+  "parameters": {
+    "sequence_length": 10000,
+    "gc_contents": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "n_replicates": 10
+  },
+  "data": {
+    "gc_content": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "charge_density_mean": [
+      -2.0,
+      -2.0,
+      -2.0,
+      -2.0,
+      -2.0,
+      -2.0,
+      -2.0
+    ],
+    "charge_density_std": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gc_skew_mean": [
+      -0.008643206247700284,
+      -0.006706697670566811,
+      0.003570599046833725,
+      0.002051320150506515,
+      0.0031845150350879744,
+      0.0032414818883338995,
+      -0.0006073349939286559
+    ],
+    "gc_skew_std": [
+      0.022315903429418252,
+      0.013896183787787297,
+      0.016842668853823087,
+      0.012705775830236226,
+      0.009420325891947337,
+      0.010829146422930553,
+      0.005796292613813521
+    ],
+    "charge_density_cv": -0.0,
+    "gc_content_cv": 0.4,
+    "conservation_ratio": Infinity
+  },
+  "metadata": {
+    "elapsed_seconds": 3.0485808849334717,
+    "seed": 42,
+    "prediction": "charge_cv << gc_cv (charge conserved, composition varies)"
+  }
+}
